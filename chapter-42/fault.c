@@ -26,7 +26,7 @@ static int should_fail_now(void)
     return calls == fail_number;
 }
 
-void *__wrap_malloc(size_t size)
+void *__wrap_malloc(const size_t size)
 {
     if (should_fail_now()) {
         errno = ENOMEM;
@@ -35,7 +35,7 @@ void *__wrap_malloc(size_t size)
     return __real_malloc(size);
 }
 
-void *__wrap_realloc(void *old_block, size_t size)
+void *__wrap_realloc(void *const old_block, const size_t size)
 {
     if (should_fail_now()) {
         errno = ENOMEM;
