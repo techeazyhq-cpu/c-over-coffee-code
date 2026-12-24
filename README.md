@@ -2,7 +2,7 @@
 
 The example programs from the book *C, Over Coffee*, a friendly guide to the C language written as a conversation between two friends at a coffee shop.
 
-Each folder holds the code for one chapter, for example `chapter-15/` for the chapter on pointers. The book text is not part of this repository.
+Each folder holds the code for one chapter, for example `chapter-15/` for the chapter on pointers. The `first-hour/` folder goes with the opening part of the book, "Your first hour". The book text is not part of this repository.
 
 ## What you need
 
