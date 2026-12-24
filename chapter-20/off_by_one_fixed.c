@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+#define CLASS_SIZE 5
+
+int main(void)
+{
+    const int marks[CLASS_SIZE] = {72, 85, 91, 64, 78};
+    int total = 0;
+
+    for (int i = 0; i < CLASS_SIZE; i++) {
+        total += marks[i];
+    }
+
+    printf("total = %d\n", total);
+    return 0;
+}

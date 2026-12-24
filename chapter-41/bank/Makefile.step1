@@ -1,0 +1,43 @@
+# Makefile for the bank library, the demo program and the tests.
+
+CC       = gcc
+CFLAGS   = -std=c11 -Wall -Wextra -Wpedantic -O2
+CPPFLAGS = -Iinclude -Isrc -MMD -MP
+AR       = ar
+ARFLAGS  = rcs
+
+LIB_SRCS = $(wildcard src/*.c)
+LIB_OBJS = $(patsubst src/%.c,build/%.o,$(LIB_SRCS))
+MAIN_OBJ = build/main.o
+TEST_OBJ = build/test_bank.o
+DEPS     = $(LIB_OBJS:.o=.d) $(MAIN_OBJ:.o=.d) $(TEST_OBJ:.o=.d)
+
+.PHONY: all test clean
+all: cafe_bank
+
+cafe_bank: $(MAIN_OBJ) lib/libbank.a
+	$(CC) $(MAIN_OBJ) lib/libbank.a -o $@
+
+test_bank: $(TEST_OBJ) lib/libbank.a
+	$(CC) $(TEST_OBJ) lib/libbank.a -o $@
+
+test: test_bank
+	./test_bank
+
+lib/libbank.a: $(LIB_OBJS)
+	@mkdir -p lib
+	rm -f $@
+	$(AR) $(ARFLAGS) $@ $^
+
+build/%.o: %.c
+	@mkdir -p $(@D)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+build/%.o: src/%.c
+	@mkdir -p $(@D)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -rf build lib cafe_bank test_bank
+
+-include $(DEPS)

@@ -1,0 +1,17 @@
+CC       = gcc
+CFLAGS   = -std=c11 -Wall -Wextra -Wpedantic
+CPPFLAGS = -MMD -MP
+
+OBJS = main.o drink.o
+
+cafe: $(OBJS)
+	$(CC) $(OBJS) -o $@
+
+%.o: %.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+.PHONY: clean
+clean:
+	rm -f $(OBJS) $(OBJS:.o=.d) cafe
+
+-include $(OBJS:.o=.d)

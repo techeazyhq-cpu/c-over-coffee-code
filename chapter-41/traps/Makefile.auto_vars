@@ -1,0 +1,9 @@
+cafe: main.o drink.o
+	@echo "the target is   : $@"
+	@echo "first needed is : $<"
+	@echo "all needed are  : $^"
+	gcc $^ -o $@
+
+%.o: %.c
+	@echo "building $@ from $<"
+	gcc -c $< -o $@

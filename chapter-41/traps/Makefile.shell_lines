@@ -1,0 +1,9 @@
+where:
+	cd /tmp
+	pwd
+
+where_fixed:
+	cd /tmp && pwd
+
+shell_var:
+	name=tea; echo "I drink $$name"

@@ -1,0 +1,14 @@
+CC = gcc
+CFLAGS = -std=c11 -Wall -Wextra -Wpedantic
+
+cafe: main.o drink.o
+	$(CC) main.o drink.o -o cafe
+
+main.o: main.c drink.h
+	$(CC) $(CFLAGS) -c main.c -o main.o
+
+drink.o: drink.c drink.h
+	$(CC) $(CFLAGS) -c drink.c -o drink.o
+
+clean:
+	rm -f main.o drink.o cafe

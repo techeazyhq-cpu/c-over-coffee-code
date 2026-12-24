@@ -1,0 +1,2 @@
+cafe: main.o drink.o
+        gcc main.o drink.o -o cafe

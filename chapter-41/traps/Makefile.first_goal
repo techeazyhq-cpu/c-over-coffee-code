@@ -1,0 +1,10 @@
+clean:
+	rm -f main.o drink.o cafe
+
+cafe: main.o drink.o
+	gcc main.o drink.o -o cafe
+
+main.o: main.c drink.h
+	gcc -c main.c
+drink.o: drink.c drink.h
+	gcc -c drink.c
