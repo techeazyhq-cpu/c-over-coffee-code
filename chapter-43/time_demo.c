@@ -23,13 +23,17 @@ int main(void)
     strftime(stamp, sizeof stamp, "%A, %d %B %Y", &parts);
     printf("long style:  %s\n", stamp);
 
+    /* mktime reads its fields as LOCAL time, so we measure both ends with it. */
+    struct tm start = parts;
+    const time_t base = mktime(&start);
+
     /* mktime repairs out-of-range fields: 15 January plus 30 days. */
     parts.tm_mday += 30;
     const time_t later = mktime(&parts);
 
     strftime(stamp, sizeof stamp, "%Y-%m-%d", &parts);
     printf("15 Jan + 30: %s\n", stamp);
-    printf("difference:  %.0f seconds (%.0f days)\n", difftime(later, opening),
-           difftime(later, opening) / (24 * 60 * 60));
+    printf("difference:  %.0f seconds (%.0f days)\n", difftime(later, base),
+           difftime(later, base) / (24 * 60 * 60));
     return EXIT_SUCCESS;
 }
