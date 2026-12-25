@@ -1,3 +1,4 @@
+#include <stdalign.h>
 #include <stddef.h>
 #include <stdio.h>
 
@@ -15,7 +16,7 @@ int main(void)
 
     printf("sum of the fields : %zu bytes\n", sum_of_fields);
     printf("sizeof(struct student): %zu bytes\n", sizeof(struct student));
-    printf("alignment of the box  : %zu\n", _Alignof(struct student));
+    printf("alignment of the box  : %zu\n", alignof(struct student));
     printf("  name        at %zu\n", offsetof(struct student, name));
     printf("  roll_number at %zu\n", offsetof(struct student, roll_number));
     printf("  marks       at %zu\n", offsetof(struct student, marks));

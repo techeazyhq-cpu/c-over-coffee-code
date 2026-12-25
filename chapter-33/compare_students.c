@@ -27,6 +27,8 @@ int main(void)
        field values. The padding bytes keep their different leftovers. */
     memset(&left, 0x00, sizeof left);
     memset(&right, 0xFF, sizeof right);
+    memset(left.name, 0x00, sizeof left.name);   /* the name boxes match,   */
+    memset(right.name, 0x00, sizeof right.name); /* so only padding differs */
     strcpy(left.name, "Asha");
     strcpy(right.name, "Asha");
     left.roll_number = right.roll_number = 101;
