@@ -23,12 +23,14 @@ status_t parse_cents(const char text[], int *const out_cents)
 
     long cents = 0;
     size_t position = 0;
+    int digit_count = 0;
 
     while (isdigit((unsigned char)text[position])) {
         cents = cents * 10 + digit_value(text[position]);
         if (cents * CENTS_PER_DOLLAR > MAX_CENTS) {
             return STATUS_TOO_BIG;
         }
+        digit_count++;
         position++;
     }
     cents *= CENTS_PER_DOLLAR;
@@ -46,11 +48,12 @@ status_t parse_cents(const char text[], int *const out_cents)
             cents += (long)scale * digit_value(text[position]);
             scale /= 10;
             decimals++;
+            digit_count++;
             position++;
         }
     }
 
-    if (text[position] != '\0') {
+    if (digit_count == 0 || text[position] != '\0') {
         return STATUS_BAD_CHARACTER;
     }
 
