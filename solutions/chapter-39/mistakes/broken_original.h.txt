@@ -1,0 +1,6 @@
+/* A header with two mistakes: no include guard, and a function BODY. */
+
+int bank_limit_cents(void)
+{
+    return 100000;
+}

@@ -1,0 +1,24 @@
+# Exercise 34: build the same program at -O0 and -O2 and compare the output.
+# A program without undefined behaviour prints the same at both levels.
+# Usage: make -f Makefile.check check PROGRAM=exists_tests
+PROGRAM ?= exists_tests
+CC = gcc
+CFLAGS = -std=c11 -Wall -Wextra -Wpedantic
+
+.PHONY: check clean
+
+check: $(PROGRAM)_o0.out $(PROGRAM)_o2.out
+	diff $(PROGRAM)_o0.out $(PROGRAM)_o2.out
+	@echo "$(PROGRAM): same output at -O0 and -O2"
+
+$(PROGRAM)_o0: $(PROGRAM).c
+	$(CC) $(CFLAGS) -O0 -o $@ $<
+
+$(PROGRAM)_o2: $(PROGRAM).c
+	$(CC) $(CFLAGS) -O2 -o $@ $<
+
+%.out: %
+	./$< > $@
+
+clean:
+	rm -f $(PROGRAM)_o0 $(PROGRAM)_o2 $(PROGRAM)_o0.out $(PROGRAM)_o2.out

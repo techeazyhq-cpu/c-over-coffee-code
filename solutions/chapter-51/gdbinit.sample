@@ -1,0 +1,6 @@
+# Exercise 36: a small ~/.gdbinit. Copy it to ~/.gdbinit to use it.
+set print pretty on
+set pagination off
+set print array-indexes on
+set history save on
+set confirm off

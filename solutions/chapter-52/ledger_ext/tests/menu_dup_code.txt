@@ -1,0 +1,2 @@
+[LAT] latte 450
+[LAT] mocha 500

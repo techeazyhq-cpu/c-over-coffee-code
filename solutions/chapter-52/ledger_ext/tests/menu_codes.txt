@@ -1,0 +1,8 @@
+# optional [CODE] in front of the name
+[ESP] espresso 300
+[LAT] latte 450
+[ILT] iced latte 500
+cappuccino 480
+masala chai 350
+[CB] cold brew 520
+croissant 380

@@ -4,6 +4,10 @@ The example programs from the book *C, Over Coffee*, a friendly guide to the C l
 
 Each folder holds the code for one chapter, for example `chapter-15/` for the chapter on pointers. The `first-hour/` folder goes with the opening part of the book, "Your first hour". The book text is not part of this repository.
 
+## Answers to the exercises
+
+`C-Over-Coffee-Answers.pdf` holds the answers to the exercises of all 52 chapters. The code for the "Build it" exercises is in `solutions/chapter-NN/`. Try an exercise yourself first, then compare.
+
 ## What you need
 
 A Linux system (or WSL on Windows) with GCC. On Ubuntu or Debian:
