@@ -1,0 +1,9 @@
+prefix=/usr/local
+includedir=${prefix}/include
+libdir=${prefix}/lib
+
+Name: bank
+Description: The cafe bank library
+Version: 1.0
+Cflags: -I${includedir}
+Libs: -L${libdir} -lbank

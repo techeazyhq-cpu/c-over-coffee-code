@@ -1,0 +1,13 @@
+# one line per sale: item name, then cups
+latte 3
+espresso 2
+iced latte 4
+masala chai 5
+
+cold brew 1
+latte 2
+tea 2
+croissant 12
+iced latte many
+cappuccino 2000
+espresso 4

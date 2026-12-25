@@ -1,0 +1,3 @@
+espresso 2
+"quoted", comma, latte 3
+tea \ and "milk" 1

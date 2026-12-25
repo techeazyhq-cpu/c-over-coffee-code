@@ -1,0 +1,8 @@
+# item name, then the price in cents
+espresso 300
+latte 450
+iced latte 500
+cappuccino 480
+masala chai 350
+cold brew 520
+croissant 380

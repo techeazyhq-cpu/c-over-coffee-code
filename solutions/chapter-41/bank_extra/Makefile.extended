@@ -1,0 +1,162 @@
+# Extended Makefile for the bank project (Chapter 41, Part 2 exercises).
+# Copy it into chapter-41/bank/ and run:  make -f Makefile.extended help
+
+CC       = gcc
+CPPFLAGS = -Iinclude -Isrc -MMD -MP
+AR       = ar
+ARFLAGS  = rcs
+LDLIBS   =
+
+PREFIX   = /usr/local
+DESTDIR  =
+
+# MODE chooses the flags and the folders. "make" and "make debug" and
+# "make sanitize" use different folders, so they never overwrite each other.
+THIS_MAKEFILE := $(firstword $(MAKEFILE_LIST))
+MODE ?= release
+ifeq ($(MODE),debug)
+    CFLAGS  = -std=c11 -Wall -Wextra -Wpedantic -g -O0
+    CPPFLAGS += -DDEBUG
+    BUILD   = build/debug
+    LIBDIR  = lib/debug
+    SUFFIX  = _debug
+else ifeq ($(MODE),sanitize)
+    SANITIZE = -fsanitize=address,undefined
+    CFLAGS  = -std=c11 -Wall -Wextra -Wpedantic -g -O1 $(SANITIZE)
+    LDFLAGS = $(SANITIZE)
+    BUILD   = build/sanitize
+    LIBDIR  = lib/sanitize
+    SUFFIX  = _sanitize
+else
+    CFLAGS  = -std=c11 -Wall -Wextra -Wpedantic -O2
+    BUILD   = build
+    LIBDIR  = lib
+    SUFFIX  =
+endif
+
+LIB_SRCS    = $(wildcard src/*.c)
+STATIC_OBJS = $(patsubst src/%.c,$(BUILD)/static/%.o,$(LIB_SRCS))
+SHARED_OBJS = $(patsubst src/%.c,$(BUILD)/shared/%.o,$(LIB_SRCS))
+MAIN_OBJS   = $(BUILD)/main.o
+TEST_OBJS   = $(BUILD)/test_bank.o
+TEST_SRCS   = $(wildcard tests/test_*.c)
+TEST_PROGS  = $(patsubst tests/%.c,$(BUILD)/tests/%,$(TEST_SRCS))
+PUBLIC_HDRS = $(wildcard include/*.h)
+DEPS        = $(STATIC_OBJS:.o=.d) $(SHARED_OBJS:.o=.d) \
+              $(MAIN_OBJS:.o=.d) $(TEST_OBJS:.o=.d)
+
+# The first rule is the default goal.
+.PHONY: all debug sanitize run test tests valgrind check_headers versioned \
+        install clean help
+all: cafe_bank$(SUFFIX) cafe_bank_shared$(SUFFIX)
+
+# ---- programs ----
+
+cafe_bank$(SUFFIX): $(MAIN_OBJS) $(LIBDIR)/libbank.a
+	$(CC) $(LDFLAGS) $(MAIN_OBJS) $(LIBDIR)/libbank.a $(LDLIBS) -o $@
+
+cafe_bank_shared$(SUFFIX): $(MAIN_OBJS) $(LIBDIR)/libbank.so
+	$(CC) $(LDFLAGS) $(MAIN_OBJS) -L$(LIBDIR) -lbank \
+	    -Wl,-rpath,'$$ORIGIN/$(LIBDIR)' $(LDLIBS) -o $@
+
+test_bank$(SUFFIX): $(TEST_OBJS) $(LIBDIR)/libbank.a
+	$(CC) $(LDFLAGS) $(TEST_OBJS) $(LIBDIR)/libbank.a $(LDLIBS) -o $@
+
+test: test_bank$(SUFFIX)
+	./test_bank$(SUFFIX)
+
+# ---- extra targets ----
+
+debug:
+	$(MAKE) -f $(THIS_MAKEFILE) MODE=debug all
+
+sanitize:
+	$(MAKE) -f $(THIS_MAKEFILE) MODE=sanitize test
+
+run: cafe_bank$(SUFFIX)
+	./cafe_bank$(SUFFIX)
+
+check_headers:
+	for header in $(PUBLIC_HDRS); do \
+	    echo "checking $$header"; \
+	    $(CC) -std=c11 -Wall -Wextra -Iinclude -fsyntax-only -x c $$header \
+	        || exit 1; \
+	done
+
+valgrind: test_bank
+	valgrind --leak-check=full --error-exitcode=1 ./test_bank
+
+# Every tests/test_*.c becomes build/tests/test_*.
+$(BUILD)/tests/%: tests/%.c $(LIBDIR)/libbank.a
+	@mkdir -p $(@D)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $< $(LIBDIR)/libbank.a $(LDLIBS) -o $@
+
+tests: $(TEST_PROGS)
+	for program in $(TEST_PROGS); do \
+	    echo "running $$program"; \
+	    $$program || exit 1; \
+	done
+
+# ---- libraries ----
+
+$(LIBDIR)/libbank.a: $(STATIC_OBJS)
+	@mkdir -p $(@D)
+	rm -f $@
+	$(AR) $(ARFLAGS) $@ $^
+
+$(LIBDIR)/libbank.so: $(SHARED_OBJS)
+	@mkdir -p $(@D)
+	$(CC) $(LDFLAGS) -shared $^ -o $@
+
+# A versioned shared library: real file, soname link, and linker-name link.
+VERSIONED = lib/versioned
+
+versioned: $(VERSIONED)/libbank.so.1.0.0
+	ln -sf libbank.so.1.0.0 $(VERSIONED)/libbank.so.1
+	ln -sf libbank.so.1 $(VERSIONED)/libbank.so
+
+$(VERSIONED)/libbank.so.1.0.0: $(SHARED_OBJS)
+	@mkdir -p $(@D)
+	$(CC) -shared -Wl,-soname,libbank.so.1 $^ -o $@
+
+# ---- compiling ----
+
+$(BUILD)/static/%.o: src/%.c
+	@mkdir -p $(@D)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+$(BUILD)/shared/%.o: src/%.c
+	@mkdir -p $(@D)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -fPIC -c $< -o $@
+
+$(BUILD)/%.o: %.c
+	@mkdir -p $(@D)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+# ---- housekeeping ----
+
+install: all
+	install -d $(DESTDIR)$(PREFIX)/include $(DESTDIR)$(PREFIX)/lib
+	install -m 644 include/bank.h include/cents.h $(DESTDIR)$(PREFIX)/include
+	install -m 644 lib/libbank.a $(DESTDIR)$(PREFIX)/lib
+	install -m 755 lib/libbank.so $(DESTDIR)$(PREFIX)/lib
+
+clean:
+	rm -rf build lib cafe_bank cafe_bank_shared test_bank \
+	    cafe_bank_debug cafe_bank_shared_debug test_bank_debug \
+	    cafe_bank_sanitize cafe_bank_shared_sanitize test_bank_sanitize
+
+help:
+	@echo "make              build the programs (release)"
+	@echo "make debug        build with -g -O0 -DDEBUG in build/debug/"
+	@echo "make sanitize     build and run the tests with ASan and UBSan"
+	@echo "make run          build and run cafe_bank"
+	@echo "make test         build and run test_bank"
+	@echo "make tests        build and run every tests/test_*.c"
+	@echo "make valgrind     run test_bank under valgrind"
+	@echo "make check_headers  compile each public header alone"
+	@echo "make versioned    build lib/versioned/libbank.so.1.0.0"
+	@echo "make install      copy headers and libraries (PREFIX, DESTDIR)"
+	@echo "make clean        remove everything that make built"
+
+-include $(DEPS)

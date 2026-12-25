@@ -1,0 +1,7 @@
+# the cafe menu
+coffee,2.50
+tea,1.80
+
+muffin,3
+cake,4.25
+juice,0.5
