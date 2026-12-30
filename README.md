@@ -24,7 +24,7 @@ gcc -Wall -Wextra -o hello hello.c
 ./hello
 ```
 
-Some programs are broken on purpose, to show a bug or a compiler message from the chapter. Chapters with several files (for example chapter 41) have their own `Makefile`.
+Some programs fail on purpose, to show a slip or a compiler message from the chapter. Chapters with several files (for example chapter 41) have their own `Makefile`.
 
 ## Licence
 
