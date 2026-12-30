@@ -10,9 +10,9 @@ static double half_of(const double value)
 
 int main(void)
 {
-    const int_fn_t wrong = (int_fn_t)half_of;
+    const int_fn_t recast = (int_fn_t)half_of;
 
     printf("half_of(10.0)        = %.1f\n", half_of(10.0));
-    printf("called as int -> int = %d\n", wrong(10));
+    printf("called as int -> int = %d\n", recast(10));
     return EXIT_SUCCESS;
 }

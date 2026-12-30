@@ -5,7 +5,7 @@
 
 /*
  * Reads a whole decimal int from 'text'.
- * Returns STATUS_EMPTY_TEXT for "", STATUS_BAD_CHARACTER when there is no
+ * Returns STATUS_EMPTY_TEXT for "", STATUS_INVALID_CHARACTER when there is no
  * digit or something follows the number, STATUS_TOO_BIG or STATUS_TOO_SMALL
  * when the value does not fit an int. *out_value is changed only on success.
  */

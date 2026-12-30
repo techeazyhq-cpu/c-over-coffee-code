@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include <stddef.h>
 
-void copy_bytes(void *const destination, const void *const source, const size_t count)
+void copy_bytes(void *const destination,
+                const void *const source,
+                const size_t count)
 {
     unsigned char *to = destination;
     const unsigned char *from = source;

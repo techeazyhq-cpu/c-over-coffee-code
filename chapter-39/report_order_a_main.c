@@ -1,7 +1,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-#include "report_bad.h"
+#include "report_incomplete.h"
 
 int main(void)
 {

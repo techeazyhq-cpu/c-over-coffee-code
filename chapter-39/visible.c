@@ -1,6 +1,6 @@
-#include "leaky.h"
+#include "visible.h"
 
-int leaky_withdraw(leaky_account_t *const account, const long long amount)
+int visible_withdraw(visible_account_t *const account, const long long amount)
 {
     if (amount > account->balance_cents) {
         return -1;

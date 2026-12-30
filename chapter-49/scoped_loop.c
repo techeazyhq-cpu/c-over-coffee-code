@@ -13,7 +13,7 @@ int main(void)
         }
     }
 
-    /* The loop variable died with the loop, so the same mistake no
+    /* The loop variable died with the loop, so the same slip no
        longer compiles. */
     printf("free seats at the table we found: %d\n", *table);
     return 0;

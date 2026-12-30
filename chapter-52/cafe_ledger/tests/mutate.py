@@ -31,8 +31,8 @@ for n in range(runs):
     run = subprocess.run([program, "/tmp/m.txt", "/tmp/s.txt"],
                          capture_output=True, timeout=10)
     exits[run.returncode] = exits.get(run.returncode, 0) + 1
-    bad = b"Sanitizer" in run.stderr or b"runtime error" in run.stderr
-    if bad or run.returncode not in (0, 1, 2, 3, 4):
+    found_problem = b"Sanitizer" in run.stderr or b"runtime error" in run.stderr
+    if found_problem or run.returncode not in (0, 1, 2, 3, 4):
         print("PROBLEM in run", n, "exit", run.returncode)
         print(run.stderr.decode(errors="replace")[:600])
         pathlib.Path(f"/tmp/problem_{n}_m.txt").write_bytes(pathlib.Path("/tmp/m.txt").read_bytes())

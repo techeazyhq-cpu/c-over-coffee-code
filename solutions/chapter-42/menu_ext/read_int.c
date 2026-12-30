@@ -18,7 +18,7 @@ status_t read_int(const char text[], int *const out_value)
     const long value = strtol(text, &end, DECIMAL_BASE);
 
     if (end == text || *end != '\0') {
-        return STATUS_BAD_CHARACTER;
+        return STATUS_INVALID_CHARACTER;
     }
     if (errno == ERANGE) {
         return (value < 0) ? STATUS_TOO_SMALL : STATUS_TOO_BIG;

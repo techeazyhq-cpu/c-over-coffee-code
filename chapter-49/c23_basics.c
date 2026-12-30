@@ -8,10 +8,10 @@ constexpr int SEAT_COUNT = TABLE_COUNT * 4; /* so it can size an array */
 int main(void)
 {
     bool is_open = true;                    /* bool, true, false: keywords */
-    int *spare_tray = nullptr;              /* the null pointer, finally typed */
+    int *spare_tray = nullptr;              /* a typed null pointer */
     int seats[SEAT_COUNT] = {};             /* an empty initializer: all zero */
     auto big_order = 1'250'000;             /* auto takes the type: int */
-    const int flags = 0b0000'1010;          /* binary literal, digit separator */
+    const int flags = 0b0000'1010;          /* binary literal, separator */
     typeof(big_order) copy = big_order;     /* typeof: "same type as that" */
 
     printf("open=%d, spare_tray is null: %d\n", is_open, spare_tray == nullptr);

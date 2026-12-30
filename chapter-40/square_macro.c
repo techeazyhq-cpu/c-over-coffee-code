@@ -1,7 +1,7 @@
 #include <stdio.h>
 
-#define SQUARE_BAD(x) x * x
-#define SQUARE_OK(x) ((x) * (x))
+#define SQUARE_PLAIN(x) x * x
+#define SQUARE_BRACKETED(x) ((x) * (x))
 
 static int ticket_counter = 0;
 
@@ -20,10 +20,11 @@ int main(void)
 {
     const int x = 4;
 
-    printf("SQUARE_BAD(x + 1) = %d\n", SQUARE_BAD(x + 1));
-    printf("SQUARE_OK(x + 1)  = %d\n", SQUARE_OK(x + 1));
+    printf("PLAIN(x + 1)     = %d\n", SQUARE_PLAIN(x + 1));
+    printf("BRACKETED(x + 1) = %d\n", SQUARE_BRACKETED(x + 1));
 
-    printf("SQUARE_OK(next_ticket()) = %d\n", SQUARE_OK(next_ticket()));
+    printf("BRACKETED(next_ticket()) = %d\n",
+           SQUARE_BRACKETED(next_ticket()));
     printf("tickets handed out: %d\n", ticket_counter);
 
     ticket_counter = 0;

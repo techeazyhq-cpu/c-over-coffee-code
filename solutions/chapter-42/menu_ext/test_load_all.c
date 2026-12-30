@@ -34,9 +34,9 @@ int main(void)
            report.count, report.skipped);
     menu_print_report("test", MANY_BAD_FILE, &report);
 
-    const status_t status_two = menu_load_all("bad_price.txt", &menu, &report, &error);
+    const status_t status_two = menu_load_all("invalid_price.txt", &menu, &report, &error);
 
-    printf("bad_price.txt: %s, %zu message(s)\n", status_text(status_two), report.count);
+    printf("invalid_price.txt: %s, %zu message(s)\n", status_text(status_two), report.count);
 
     menu_t good;
     const status_t status_three = menu_load_all("good_menu.txt", &good, &report, &error);

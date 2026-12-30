@@ -24,7 +24,7 @@ typedef enum {
 } menu_status_t;
 
 /* On success the caller owns *out_menu and must call menu_destroy().
-   On a format error, *error_line says which line was wrong. */
+   On a format error, *error_line says which line could not be used. */
 menu_status_t menu_load(const char *const path, menu_t **const out_menu,
                         size_t *const error_line);
 void menu_destroy(menu_t *const menu);

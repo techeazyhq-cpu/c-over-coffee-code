@@ -133,11 +133,11 @@ int main(void)
 
     printf("this machine is %s-endian\n", is_big_endian() ? "big" : "little");
     printf("swap_u16 %s, swap_u64 %s\n",
-           swap_u16(0x1234) == __builtin_bswap16(0x1234) ? "ok" : "WRONG",
+           swap_u16(0x1234) == __builtin_bswap16(0x1234) ? "ok" : "UNEXPECTED",
            swap_u64(0x0102030405060708ULL)
                    == __builtin_bswap64(0x0102030405060708ULL)
                ? "ok"
-               : "WRONG");
+               : "UNEXPECTED");
 
     unsigned char header[HEADER_SIZE];
     uint16_t version = 0;
@@ -166,7 +166,7 @@ int main(void)
     store_numbers(buffer, swapped_in);
     load_numbers(buffer, swapped_back);
     printf("round trip %s; after swap_u32 first, the numbers read back are",
-           memcmp(numbers, back, sizeof numbers) == 0 ? "ok" : "WRONG");
+           memcmp(numbers, back, sizeof numbers) == 0 ? "ok" : "UNEXPECTED");
     for (size_t index = 0; index < NUMBER_COUNT; index++) {
         printf(" 0x%x", (unsigned)swapped_back[index]);
     }

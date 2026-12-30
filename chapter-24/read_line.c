@@ -9,7 +9,8 @@ typedef enum {
     LINE_END_OF_INPUT
 } line_status_t;
 
-/* Reads one line into buffer, removes the newline, and throws away any extra letters of a too-long line. */
+/* Reads one line into buffer, removes the newline, and throws away
+   any extra letters of a too-long line. */
 static line_status_t read_line(char *const buffer, const size_t capacity)
 {
     if (fgets(buffer, (int)capacity, stdin) == NULL) {
@@ -48,7 +49,8 @@ int main(void)
     }
     printf("Hello, [%s]\n", name);
     if (status == LINE_TOO_LONG) {
-        printf("(Your name was longer than %d letters, so it was cut.)\n", NAME_SIZE - 1);
+        printf("(Your name was longer than %d letters, so it was cut.)\n",
+               NAME_SIZE - 1);
     }
     return 0;
 }

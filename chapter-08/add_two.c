@@ -7,6 +7,7 @@ int main(void)
 
     printf("Type two whole numbers: ");
     scanf("%d %d", &first_number, &second_number);
-    printf("%d + %d = %d\n", first_number, second_number, first_number + second_number);
+    printf("%d + %d = %d\n", first_number, second_number,
+           first_number + second_number);
     return 0;
 }

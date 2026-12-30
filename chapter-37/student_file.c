@@ -74,7 +74,8 @@ static const char *const status_text[STORE_STATUS_COUNT] = {
     [STORE_WRITE_ERROR] = "write error",
     [STORE_TOO_BIG] = "file is too big",
     [STORE_TOO_SHORT] = "file is too short to be a student file",
-    [STORE_BAD_SIGNATURE] = "wrong signature: this is not a student file",
+    [STORE_BAD_SIGNATURE] =
+        "signature not recognised: this is not a student file",
     [STORE_BAD_VERSION] = "unknown format version or name size",
     [STORE_BAD_COUNT] = "the record count does not match the file size",
     [STORE_BAD_CHECKSUM] = "checksum mismatch: the file is damaged",
@@ -168,7 +169,7 @@ static store_status_t decode_student(const unsigned char record[],
         return STORE_BAD_DATA;
     }
     memcpy(student->name, record, NAME_SIZE);
-    student->name[NAME_SIZE - 1] = '\0';   /* never trust the file */
+    student->name[NAME_SIZE - 1] = '\0';   /* the file is only a claim */
     student->roll_number = (int)roll_number;
     student->marks = marks_tenths / MARKS_SCALE;
     return STORE_OK;
@@ -254,7 +255,7 @@ static store_status_t store_save(const char path[], const student_t list[],
     return status;
 }
 
-/* ---- Reading: trust nothing ---------------------------------------- */
+/* ---- Reading: check everything ------------------------------------- */
 
 /* Reads the whole file into memory. The caller frees *image. */
 static store_status_t read_whole_file(const char path[],

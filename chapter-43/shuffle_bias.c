@@ -26,7 +26,7 @@ static void swap_cards(char cards[], const size_t a, const size_t b)
     cards[b] = held;
 }
 
-/* WRONG: every position swaps with ANY position, 3 * 3 * 3 = 27 paths. */
+/* uneven: every position swaps with ANY position, 3 * 3 * 3 = 27 paths. */
 static void shuffle_naive(char cards[], const size_t count)
 {
     for (size_t i = 0; i < count; i++) {
@@ -34,7 +34,7 @@ static void shuffle_naive(char cards[], const size_t count)
     }
 }
 
-/* RIGHT: position i swaps with a position from i to the end. */
+/* fair: position i swaps with a position from i to the end. */
 static void shuffle_fair(char cards[], const size_t count)
 {
     for (size_t i = 0; i + 1 < count; i++) {

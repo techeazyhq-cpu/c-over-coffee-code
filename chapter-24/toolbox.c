@@ -11,9 +11,13 @@ int main(void)
     printf("strlen(drink)  = %zu\n", strlen(drink));
     printf("sizeof drink   = %zu\n", sizeof drink);
 
-    printf("same text?      %s\n", strcmp(drink, same_drink) == 0 ? "yes" : "no");
-    printf("other text?     %s\n", strcmp(drink, other_drink) == 0 ? "yes" : "no");
-    printf("strcmp sign     %s\n", strcmp(other_drink, drink) < 0 ? "Americano comes first" : "Cappuccino comes first");
+    printf("same text?      %s\n",
+           strcmp(drink, same_drink) == 0 ? "yes" : "no");
+    printf("other text?     %s\n",
+           strcmp(drink, other_drink) == 0 ? "yes" : "no");
+    printf("strcmp sign     %s\n",
+           strcmp(other_drink, drink) < 0 ? "Americano comes first"
+                                          : "Cappuccino comes first");
 
     const char *const first_x = strchr(order, 'x');
     const char *const mocha = strstr(order, "Mocha");

@@ -13,7 +13,7 @@ int main(void)
         }
     }
 
-    /* Bug: if no table matched, "table" is one past the end. It still
+    /* Catch: if no table matched, "table" is one past the end. It still
        exists after the loop, so this line compiles. */
     printf("free seats at the table we found: %d\n", *table);
     return 0;

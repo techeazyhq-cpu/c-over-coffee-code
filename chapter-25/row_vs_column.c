@@ -38,6 +38,7 @@ int main(void)
 
     printf("row by row       : %.3f seconds\n", row_time);
     printf("column by column : %.3f seconds\n", column_time);
-    printf("(total %lld, printed so the compiler cannot skip the work)\n", total);
+    printf("(total %lld, printed so the compiler cannot skip the work)\n",
+           total);
     return 0;
 }

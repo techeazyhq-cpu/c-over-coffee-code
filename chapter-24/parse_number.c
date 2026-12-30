@@ -5,7 +5,8 @@
 
 #define DECIMAL_BASE 10
 
-/* Turns text into an int. Returns 1 on success, 0 when the text is not a whole number that fits. */
+/* Turns text into an int.
+   Returns 1 on success, 0 when the text is not a whole number that fits. */
 static int parse_int(const char *const text, int *const result)
 {
     char *end = NULL;
@@ -25,7 +26,9 @@ static int parse_int(const char *const text, int *const result)
 
 int main(void)
 {
-    const char *const tests[] = {"3", "-12", "42abc", "", "abc", "7 cups", "99999999999999999999"};
+    const char *const tests[] = {
+        "3", "-12", "42abc", "", "abc", "7 cups", "99999999999999999999"
+    };
     const size_t test_count = sizeof tests / sizeof tests[0];
 
     for (size_t i = 0; i < test_count; i++) {

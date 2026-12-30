@@ -23,7 +23,7 @@ int main(void)
     strftime(stamp, sizeof stamp, "%A, %d %B %Y", &parts);
     printf("long style:  %s\n", stamp);
 
-    /* mktime reads its fields as LOCAL time, so we measure both ends with it. */
+    /* mktime reads its fields as LOCAL time, so we use it for both ends. */
     struct tm start = parts;
     const time_t base = mktime(&start);
 

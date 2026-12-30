@@ -10,7 +10,8 @@ int main(void)
 
     printf("before: %s\n", order);
 
-    for (char *item = strtok(order, separators); item != NULL; item = strtok(NULL, separators)) {
+    for (char *item = strtok(order, separators); item != NULL;
+         item = strtok(NULL, separators)) {
         printf("item: %s\n", item);
     }
     printf("after:  %s\n", order);

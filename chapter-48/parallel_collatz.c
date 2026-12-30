@@ -63,8 +63,10 @@ int main(const int argc, char *const argv[])
     }
     clock_gettime(CLOCK_MONOTONIC, &end);
 
-    printf("%d thread(s): total steps %lu, %.0f ms\n", thread_count, grand_total,
+    printf("%d thread(s): total steps %lu, %.0f ms\n", thread_count,
+           grand_total,
            (double)(end.tv_sec - start.tv_sec) * 1000.0
-           + (double)(end.tv_nsec - start.tv_nsec) / NANOSECONDS_PER_MILLISECOND);
+           + (double)(end.tv_nsec - start.tv_nsec)
+                 / NANOSECONDS_PER_MILLISECOND);
     return 0;
 }

@@ -7,7 +7,7 @@ int main(void)
 {
     const int *const price_slip = &seat_price_const;
     printf("%d\n", *price_slip);
-    const int *const bad_slip = &SEAT_PRICE;
-    printf("%d\n", *bad_slip);
+    const int *const macro_slip = &SEAT_PRICE;
+    printf("%d\n", *macro_slip);
     return 0;
 }

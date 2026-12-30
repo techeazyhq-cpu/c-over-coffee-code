@@ -2,7 +2,7 @@
 # Compiles every example exactly as shown in the chapter.
 set -e
 F="-std=c11 -Wall -Wextra -Wpedantic -O2 -pthread"
-for p in hello_threads arg_trap arg_ok where_things_live counter_plain counter_mutex counter_atomic counter_bench till_transfer wait_styles order_queue closing_flag publish thread_local_demo false_sharing parallel_collatz pthread_error race_with_delay; do
+for p in hello_threads arg_shared_address arg_ok where_things_live counter_plain counter_mutex counter_atomic counter_bench till_transfer wait_styles order_queue closing_flag publish thread_local_demo false_sharing parallel_collatz pthread_error race_with_delay; do
   gcc $F -o $p $p.c
 done
 gcc -std=c11 -Wall -Wextra -Wpedantic -O2 -o c11_threads c11_threads.c

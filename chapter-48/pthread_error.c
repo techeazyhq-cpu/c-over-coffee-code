@@ -19,11 +19,13 @@ int main(void)
     pthread_attr_setstacksize(&attributes, silly_stack_bytes);
 
     errno = 0;
-    const int error_number = pthread_create(&cook, &attributes, do_nothing, NULL);
+    const int error_number =
+        pthread_create(&cook, &attributes, do_nothing, NULL);
 
     printf("pthread_create returned %d (%s)\n",
            error_number, strerror(error_number));
-    printf("errno happens to be %d: a leftover from inside the library\n", errno);
+    printf("errno happens to be %d: a leftover from inside the library\n",
+           errno);
     pthread_attr_destroy(&attributes);
     return 0;
 }

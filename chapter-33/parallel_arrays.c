@@ -2,7 +2,7 @@
 
 #define CLASS_SIZE 4
 
-/* Sort only the marks, the way a beginner would. The names stay behind. */
+/* Sort only the marks, the simple way. The names stay behind. */
 static void sort_marks_high_first(const size_t count, double marks[const])
 {
     for (size_t i = 0; i + 1 < count; i++) {

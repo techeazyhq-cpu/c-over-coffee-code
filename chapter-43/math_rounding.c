@@ -17,10 +17,10 @@ int main(void)
     }
 
     const double price_in_dollars = 4.35;
-    const double wrong_cents = price_in_dollars * 100.0;
+    const double raw_cents = price_in_dollars * 100.0;
 
-    printf("\n4.35 * 100 = %.17g\n", wrong_cents);
-    printf("(int) cast  = %d\n", (int)wrong_cents);
-    printf("lround      = %ld\n", lround(wrong_cents));
+    printf("\n4.35 * 100 = %.17g\n", raw_cents);
+    printf("(int) cast  = %d\n", (int)raw_cents);
+    printf("lround      = %ld\n", lround(raw_cents));
     return EXIT_SUCCESS;
 }

@@ -10,7 +10,7 @@ int main(void)
         "mocha", "latte", "espresso", "cappuccino", "americano",
     };
 
-    /* WRONG: strcmp expects the text, but qsort hands it the slot. */
+    /* strcmp expects the text, but qsort hands it the slot. */
     qsort(words, WORD_COUNT, sizeof words[0], strcmp);
     for (size_t i = 0; i < WORD_COUNT; i++) {
         puts(words[i]);

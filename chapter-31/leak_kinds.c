@@ -32,6 +32,6 @@ int main(void)
     g_last_name = copy_name("Dev");
 
     printf("%s %s %s %s\n", copies[0], copies[1], copies[2], g_last_name);
-    /* We forget to free the three names and the array that holds them. */
+    /* On purpose, the three names and the array are not freed. */
     return 0;
 }

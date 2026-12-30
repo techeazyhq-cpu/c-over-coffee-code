@@ -14,7 +14,7 @@ static void *report(void *const arg)
 int main(void)
 {
     pthread_t cooks[COOK_COUNT];
-    int numbers[COOK_COUNT];            /* one slot per cook, alive until join */
+    int numbers[COOK_COUNT];    /* one slot per cook, alive until join */
 
     for (int i = 0; i < COOK_COUNT; i++) {
         numbers[i] = i;

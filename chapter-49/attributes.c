@@ -17,7 +17,7 @@ static int menu_price(const int size, [[maybe_unused]] const int debug_level)
     switch (size) {
     case 3:
         price += 80;
-        [[fallthrough]];                    /* yes, large also pays for medium */
+        [[fallthrough]];                    /* large also pays for medium */
     case 2:
         price += 40;
         break;

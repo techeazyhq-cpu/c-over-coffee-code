@@ -20,7 +20,7 @@ int main(void)
 {
     const int marks[CLASS_SIZE] = {72, 85, 91, 64, 78};
 
-    /* Bug: sizeof marks is 20 bytes, so this asks for 20 lockers, not 5. */
+    /* Slip: sizeof marks is 20 bytes, so this asks for 20 lockers, not 5. */
     printf("average: %.1f\n", average(marks, sizeof marks));
     return 0;
 }

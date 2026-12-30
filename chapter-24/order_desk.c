@@ -48,7 +48,8 @@ static int parse_int(const char *const text, int *const result)
     errno = 0;
     const long value = strtol(text, &end, DECIMAL_BASE);
 
-    if (end == text || *end != '\0' || errno == ERANGE || value < INT_MIN || value > INT_MAX) {
+    if (end == text || *end != '\0' || errno == ERANGE
+        || value < INT_MIN || value > INT_MAX) {
         return 0;
     }
     *result = (int)value;
@@ -69,13 +70,15 @@ int main(void)
     }
 
     printf("How many cups? ");
-    if (read_line(number_text, sizeof number_text) != LINE_OK || !parse_int(number_text, &cups)
+    if (read_line(number_text, sizeof number_text) != LINE_OK
+        || !parse_int(number_text, &cups)
         || cups < 1 || cups > MAX_CUPS) {
         printf("\nSorry, please give a whole number from 1 to %d.\n", MAX_CUPS);
         return 1;
     }
 
-    const int needed = snprintf(slip, sizeof slip, "%s: %d cup%s of coffee", name, cups, cups == 1 ? "" : "s");
+    const int needed = snprintf(slip, sizeof slip, "%s: %d cup%s of coffee",
+                                name, cups, cups == 1 ? "" : "s");
 
     if (needed < 0 || (size_t)needed >= sizeof slip) {
         printf("The slip was too small for this order.\n");

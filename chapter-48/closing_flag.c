@@ -6,7 +6,7 @@
 #include "check.h"
 
 #ifdef PLAIN_FLAG
-static bool closing = false;            /* the Chapter 47 mistake */
+static bool closing = false;            /* the Chapter 47 hang */
 #define IS_CLOSING() (closing)
 #define SET_CLOSING() (closing = true)
 #else

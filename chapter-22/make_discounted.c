@@ -5,7 +5,9 @@
 #define DISCOUNT 10
 
 /* The caller owns both rows. We fill result from prices. */
-void make_discounted(const int *const prices, int *const result, const size_t count)
+void make_discounted(const int *const prices,
+                     int *const result,
+                     const size_t count)
 {
     for (size_t i = 0; i < count; i++) {
         result[i] = prices[i] - DISCOUNT;

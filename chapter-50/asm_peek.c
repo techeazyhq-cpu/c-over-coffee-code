@@ -2,7 +2,7 @@
 
 static const int table[TABLE_COUNT] = {10, 20, 30, 40};
 
-int will_overflow_naive(const int value)
+int will_overflow_after_add(const int value)
 {
     return value + 1 < value;
 }

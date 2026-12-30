@@ -2,7 +2,8 @@
 
 #define LABEL_SIZE 16
 
-static void make_label(char *const label, const size_t capacity, const char *const drink, const int cups)
+static void make_label(char *const label, const size_t capacity,
+                       const char *const drink, const int cups)
 {
     const int needed = snprintf(label, capacity, "%d x %s", cups, drink);
 

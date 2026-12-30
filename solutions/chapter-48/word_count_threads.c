@@ -71,7 +71,7 @@ int main(void)
         const int expected = expected_words[i] * REPEATS;
 
         printf("thread %d counted %6d words (expected %6d)%s\n", i, jobs[i].words,
-               expected, jobs[i].words == expected ? "" : "   <-- WRONG");
+               expected, jobs[i].words == expected ? "" : "   <-- UNEXPECTED");
         wrong += jobs[i].words != expected;
     }
     return wrong == 0 ? EXIT_SUCCESS : EXIT_FAILURE;

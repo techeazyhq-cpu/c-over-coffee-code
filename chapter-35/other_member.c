@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-/* A locker for a number of cups OR a discount. Never both at once. */
+/* A locker for a number of cups OR a discount. One at a time. */
 union cup_or_discount {
     int cups;
     double discount_percent;

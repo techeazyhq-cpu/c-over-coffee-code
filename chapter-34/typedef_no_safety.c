@@ -11,8 +11,8 @@ static cups_t refill(const cups_t cups)
 int main(void)
 {
     const millilitres_t jug = 350;
-    const cups_t wrong = refill(jug);   /* millilitres where cups belong */
+    const cups_t refilled = refill(jug);   /* millilitres where cups belong */
 
-    printf("cups after refill: %d\n", wrong);
+    printf("cups after refill: %d\n", refilled);
     return 0;
 }

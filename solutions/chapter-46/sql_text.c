@@ -3,7 +3,7 @@
 
 #define QUERY_SIZE 256
 
-/* THE WRONG WAY: the user's text becomes part of the command. This program
+/* THE UNEXPECTED WAY: the user's text becomes part of the command. This program
  * only prints the text. It never talks to a database. */
 static int build_query_unsafe(char query[], const size_t size,
                               const char customer[])

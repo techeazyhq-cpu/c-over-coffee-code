@@ -47,7 +47,7 @@ static void run(const char name[], const status_t expected, const char from[],
     const int good = (status == expected) && (before == after);
 
     printf("%-34s -> %-30s descriptors %d -> %d  %s\n", name,
-           status_text(status), before, after, good ? "ok" : "WRONG");
+           status_text(status), before, after, good ? "ok" : "UNEXPECTED");
     if (!good) {
         failures++;
     }
