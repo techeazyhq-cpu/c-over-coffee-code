@@ -19,7 +19,8 @@ static void clear_hall(char hall[const][SEATS_PER_ROW])
     }
 }
 
-static int book_seat(char hall[const][SEATS_PER_ROW], const char row_letter, const int seat_number)
+static int book_seat(char hall[const][SEATS_PER_ROW],
+                     const char row_letter, const int seat_number)
 {
     const int row = row_letter - FIRST_ROW_LETTER;
     const int seat = seat_number - 1;
@@ -73,7 +74,8 @@ int main(void)
 
     for (size_t i = 0; i < request_count; i++) {
         const int result = book_seat(hall, requested_row[i], requested_seat[i]);
-        printf("seat %c%d: %s\n", requested_row[i], requested_seat[i], describe(result));
+        printf("seat %c%d: %s\n", requested_row[i], requested_seat[i],
+               describe(result));
     }
     printf("\n");
     print_hall(hall);

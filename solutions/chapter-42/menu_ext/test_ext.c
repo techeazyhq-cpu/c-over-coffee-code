@@ -33,9 +33,9 @@ static void test_read_int(void)
         { "-7", STATUS_OK, -7 },
         { "  5", STATUS_OK, 5 },          /* strtol skips leading spaces */
         { "", STATUS_EMPTY_TEXT, 0 },
-        { "abc", STATUS_BAD_CHARACTER, 0 },
-        { "12abc", STATUS_BAD_CHARACTER, 0 },
-        { "12 ", STATUS_BAD_CHARACTER, 0 },
+        { "abc", STATUS_INVALID_CHARACTER, 0 },
+        { "12abc", STATUS_INVALID_CHARACTER, 0 },
+        { "12 ", STATUS_INVALID_CHARACTER, 0 },
         { "2147483647", STATUS_OK, 2147483647 },
         { "2147483648", STATUS_TOO_BIG, 0 },
         { "-2147483648", STATUS_OK, -2147483647 - 1 },

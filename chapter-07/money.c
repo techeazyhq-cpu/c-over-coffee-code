@@ -24,11 +24,11 @@ int main(void)
 {
     const int coin_count = 1000000;
 
-    /* Wrong way: add 10-paise coins as decimals */
+    /* Float way: add 10-paise coins as decimals */
     const float float_total = add_coins_as_float(coin_count);
     printf("float total:   %.2f rupees (should be 100000.00)\n", float_total);
 
-    /* Right way: count whole paise in an integer */
+    /* Integer way: count whole paise in an integer */
     const long paise_total = add_coins_as_paise(coin_count, 10);
     printf("integer total: %ld.%02ld rupees\n",
            paise_total / PAISE_PER_RUPEE, paise_total % PAISE_PER_RUPEE);

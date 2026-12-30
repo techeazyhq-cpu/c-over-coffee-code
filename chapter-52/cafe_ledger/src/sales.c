@@ -39,7 +39,7 @@ static bool sales_parse_line(const menu_t *const menu, const char *const line,
 sales_status_t sales_tally(const char *const path, const menu_t *const menu,
                            long *const quantities,
                            sales_summary_t *const summary,
-                           const bad_line_fn_t on_bad_line,
+                           const skipped_line_fn_t on_skipped_line,
                            void *const context)
 {
     FILE *const file = fopen(path, "r");
@@ -48,7 +48,7 @@ sales_status_t sales_tally(const char *const path, const menu_t *const menu,
     }
 
     summary->good_lines = 0;
-    summary->bad_lines = 0;
+    summary->skipped_lines = 0;
 
     char line[LINE_SIZE];
     size_t line_number = 0;
@@ -66,9 +66,9 @@ sales_status_t sales_tally(const char *const path, const menu_t *const menu,
             quantities[index] += quantity;
             summary->good_lines++;
         } else {
-            summary->bad_lines++;
-            if (on_bad_line != NULL) {
-                on_bad_line(line_number,
+            summary->skipped_lines++;
+            if (on_skipped_line != NULL) {
+                on_skipped_line(line_number,
                             read_status == LINE_OK ? line : "(line too long)",
                             context);
             }

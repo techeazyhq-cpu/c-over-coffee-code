@@ -8,7 +8,7 @@ int main(void)
     size_t letters = 0;
 
     for (size_t i = 0; text[i] != '\0'; i++) {
-        if (isalpha(text[i])) {    /* WRONG: plain char may be negative */
+        if (isalpha(text[i])) {    /* plain char may be negative: cast needed */
             letters++;
         }
     }

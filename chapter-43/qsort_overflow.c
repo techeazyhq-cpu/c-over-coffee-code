@@ -4,7 +4,7 @@
 
 #define VALUE_COUNT 5
 
-/* WRONG: "left minus right" can overflow. */
+/* overflow risk: "left minus right" can exceed int. */
 static int compare_by_subtraction(const void *const first,
                                   const void *const second)
 {

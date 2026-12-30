@@ -2,11 +2,11 @@
 #include <time.h>
 
 /* A global counter: it lets us count every call and see the cost. */
-unsigned long long call_count = 0;
+unsigned long long g_call_count = 0;
 
 unsigned long long fib_recursive(const int position)
 {
-    call_count++;
+    g_call_count++;
     if (position <= 1) {
         return position;
     }
@@ -31,13 +31,13 @@ unsigned long long fib_loop(const int position)
 
 void report(const int position)
 {
-    call_count = 0;
+    g_call_count = 0;
     const clock_t start = clock();
     const unsigned long long value = fib_recursive(position);
     const double seconds = (double)(clock() - start) / CLOCKS_PER_SEC;
 
     printf("fib(%2d) = %-9llu calls: %-10llu time: %.3f s\n",
-           position, value, call_count, seconds);
+           position, value, g_call_count, seconds);
 }
 
 int main(void)

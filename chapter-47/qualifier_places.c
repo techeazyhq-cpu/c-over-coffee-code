@@ -12,7 +12,7 @@ uint32_t *volatile current_slot;
 const volatile uint32_t *const status_port =
     (const volatile uint32_t *)STATUS_ADDRESS;
 
-void try_to_break_it(void)
+void write_to_read_only(void)
 {
     *status_port = 0;            /* error: the register is read-only  */
     status_port = data_port;     /* error: the address is fixed       */

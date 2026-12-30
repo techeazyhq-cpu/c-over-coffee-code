@@ -33,7 +33,7 @@ int main(void)
 
         printf("  lot[%zu] address mod 4 = %zu  %s\n", i,
                (size_t)(address % alignof(int)),
-               address % alignof(int) == 0 ? "OK for an int" : "not allowed");
+               address % alignof(int) == 0 ? "OK for an int" : "not on a line");
     }
     return 0;
 }

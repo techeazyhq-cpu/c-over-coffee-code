@@ -5,7 +5,7 @@
 static const char *const status_texts[STATUS_COUNT] = {
     [STATUS_OK] = "no error",
     [STATUS_EMPTY_TEXT] = "the text is empty",
-    [STATUS_BAD_CHARACTER] = "the text has a character that is not allowed",
+    [STATUS_INVALID_CHARACTER] = "the text has a character that is not allowed",
     [STATUS_TOO_MANY_DECIMALS] = "a price has at most two digits after the dot",
     [STATUS_TOO_BIG] = "the number is too big",
     [STATUS_CANNOT_OPEN] = "cannot open the file",

@@ -4,7 +4,9 @@
 #define MENU_SIZE 4
 #define DISCOUNT 10
 
-void print_prices(const char label[], const int *const prices, const size_t count)
+void print_prices(const char label[],
+                  const int *const prices,
+                  const size_t count)
 {
     printf("%-7s:", label);
     for (size_t i = 0; i < count; i++) {

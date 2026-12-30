@@ -8,7 +8,7 @@ for p in bill guest_list watch_label stock_run runaway inspect menu_board \
          menu_board_fixed; do
   gcc $W -g -O0 -o $p $p.c
 done
-gcc $W -O0 -o bill_nodebug bill.c
+gcc $W -O0 -o bill_nog bill.c
 gcc $W -g -O2 -o bill_o2 bill.c
 gcc $W -g -Og -o bill_og bill.c
 gcc $W -g -O2 -o guest_list_o2 guest_list.c

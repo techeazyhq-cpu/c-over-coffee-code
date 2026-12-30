@@ -3,7 +3,7 @@
 
 #include "menu.h"
 
-#define EXIT_BAD_FILE 2
+#define EXIT_FILE_PROBLEM 2
 
 int main(const int argc, char *argv[])
 {
@@ -18,7 +18,7 @@ int main(const int argc, char *argv[])
 
     if (status != STATUS_OK) {
         menu_print_error(argv[0], argv[1], status, &error);
-        return EXIT_BAD_FILE;
+        return EXIT_FILE_PROBLEM;
     }
 
     for (size_t i = 0; i < menu.count; i++) {

@@ -11,9 +11,12 @@ size_t my_strlen(const char *const text)
     return length;
 }
 
-/* Copies as much of source as fits in capacity bytes, and always ends with '\0'.
+/* Copies as much of source as fits in capacity bytes,
+   and always ends with '\0'.
    Returns how many letters were stored (not counting the '\0'). */
-size_t copy_text(char *const destination, const size_t capacity, const char *const source)
+size_t copy_text(char *const destination,
+                 const size_t capacity,
+                 const char *const source)
 {
     size_t i = 0;
 

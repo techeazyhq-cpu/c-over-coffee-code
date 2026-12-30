@@ -107,7 +107,7 @@ static int compare_by_amount(const void *const left, const void *const right)
 }
 
 /* Reads every good order into a dynamic array (Chapter 30). */
-static order_t *load_orders(size_t *const count, int *const bad_lines)
+static order_t *load_orders(size_t *const count, int *const skipped_lines)
 {
     FILE *const file = fopen(LOG_PATH, "r");
 
@@ -122,7 +122,7 @@ static order_t *load_orders(size_t *const count, int *const bad_lines)
     int line_number = 0;
 
     *count = 0;
-    *bad_lines = 0;
+    *skipped_lines = 0;
     while (orders != NULL && fgets(line, sizeof line, file) != NULL) {
         line_number++;
 
@@ -134,7 +134,7 @@ static order_t *load_orders(size_t *const count, int *const bad_lines)
         }
         if (!fits || !parse_order(line, &order)) {
             fprintf(stderr, "line %d skipped: not an order\n", line_number);
-            (*bad_lines)++;
+            (*skipped_lines)++;
             continue;
         }
         if (*count == capacity) {
@@ -163,8 +163,8 @@ static order_t *load_orders(size_t *const count, int *const bad_lines)
 static int report(const bool sort_by_amount)
 {
     size_t count = 0;
-    int bad_lines = 0;
-    order_t *const orders = load_orders(&count, &bad_lines);
+    int skipped_lines = 0;
+    order_t *const orders = load_orders(&count, &skipped_lines);
 
     if (orders == NULL) {
         return 1;
@@ -184,7 +184,7 @@ static int report(const bool sort_by_amount)
         total += amount;
     }
     printf("%-12s %5s %6s %7ld\n", "TOTAL", "", "", total);
-    printf("bad lines skipped: %d\n", bad_lines);
+    printf("bad lines skipped: %d\n", skipped_lines);
     free(orders);
     return 0;
 }

@@ -58,8 +58,9 @@ static bool parse_options(const int argc, const char *const argv[],
     return positional == 2;
 }
 
-static void report_bad_line(const size_t line_number, const char *const text,
-                            void *const context)
+static void report_skipped_line(const size_t line_number,
+                                const char *const text,
+                                void *const context)
 {
     const char *const file_name = context;
     fprintf(stderr, "%s:%zu: skipped: \"%s\"\n", file_name, line_number, text);
@@ -92,7 +93,8 @@ int main(const int argc, const char *const argv[])
     sales_summary_t summary;
     if (quantities == NULL ||
         sales_tally(options.sales_path, menu, quantities, &summary,
-                    report_bad_line, (void *)options.sales_path) != SALES_OK) {
+                    report_skipped_line,
+                    (void *)options.sales_path) != SALES_OK) {
         fprintf(stderr, "%s: cannot read the sales\n", options.sales_path);
         exit_code = EXIT_SALES_PROBLEM;
     } else {
@@ -104,8 +106,8 @@ int main(const int argc, const char *const argv[])
         } else {
             report_print(stdout, lines, count, options.top);
             printf("%zu sales lines counted, %zu skipped\n",
-                   summary.good_lines, summary.bad_lines);
-            if (summary.bad_lines > 0) {
+                   summary.good_lines, summary.skipped_lines);
+            if (summary.skipped_lines > 0) {
                 exit_code = EXIT_SOME_LINES_SKIPPED;
             }
         }

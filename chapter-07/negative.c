@@ -29,6 +29,6 @@ int main(void)
 
     const int minus_one = -1;
     printf("\n-1 as an int, read as unsigned: %u\n", (unsigned int)minus_one);
-    printf("-1 as an int, in hex:           0x%x\n", minus_one);
+    printf("-1 as an int, in hex:           0x%x\n", (unsigned int)minus_one);
     return 0;
 }

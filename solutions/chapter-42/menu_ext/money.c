@@ -54,7 +54,7 @@ status_t parse_cents(const char text[], int *const out_cents)
     }
 
     if (digit_count == 0 || text[position] != '\0') {
-        return STATUS_BAD_CHARACTER;
+        return STATUS_INVALID_CHARACTER;
     }
 
     *out_cents = (int)cents;

@@ -12,15 +12,15 @@ all: menu_tool
 menu_tool: menu_main.c $(LIB_SRCS)
 	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^
 
-test: test_ext test_bad_files test_load_all
+test: test_ext test_invalid_files test_load_all
 	./test_ext
-	./test_bad_files
+	./test_invalid_files
 	./test_load_all
 
 test_ext: test_ext.c $(LIB_SRCS)
 	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^
 
-test_bad_files: test_bad_files.c $(LIB_SRCS)
+test_invalid_files: test_invalid_files.c $(LIB_SRCS)
 	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^
 
 test_load_all: test_load_all.c $(LIB_SRCS)
@@ -36,5 +36,5 @@ test_menu_oom: $(OOM_SRCS)
 	$(CC) $(CFLAGS) $(SANITIZE) $(WRAPS) -o $@ $^
 
 clean:
-	rm -f menu_tool test_ext test_bad_files test_load_all test_menu_oom \
+	rm -f menu_tool test_ext test_invalid_files test_load_all test_menu_oom \
 	    sticky_demo saved_menu.txt saved_menu.txt.tmp many_bad.txt

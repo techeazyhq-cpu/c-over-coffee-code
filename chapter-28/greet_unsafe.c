@@ -11,7 +11,7 @@ static void greet(const char name[])
     printf("Hello, %s\n", buffer);
 }
 
-int main(const int argc, const char *const argv[])
+int main(const int argc, char *const argv[])
 {
     if (argc != 2) {
         fprintf(stderr, "usage: %s name\n", argv[0]);

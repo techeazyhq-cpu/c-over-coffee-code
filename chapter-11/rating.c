@@ -2,10 +2,11 @@
 
 #define LOWEST_RATING 1
 #define HIGHEST_RATING 5
+#define LINE_CAPACITY 32
 
 static int read_rating(void)
 {
-    char line[32];
+    char line[LINE_CAPACITY];
     int rating = 0;
 
     do {

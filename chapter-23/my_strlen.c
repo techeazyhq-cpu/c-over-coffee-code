@@ -16,7 +16,9 @@ int main(void)
     const char drink[] = "Latte";
     const char empty[] = "";
 
-    printf("\"%s\" has %zu letters and takes %zu bytes\n", drink, my_strlen(drink), sizeof drink);
-    printf("\"%s\" has %zu letters and takes %zu bytes\n", empty, my_strlen(empty), sizeof empty);
+    printf("\"%s\" has %zu letters and takes %zu bytes\n",
+           drink, my_strlen(drink), sizeof drink);
+    printf("\"%s\" has %zu letters and takes %zu bytes\n",
+           empty, my_strlen(empty), sizeof empty);
     return 0;
 }

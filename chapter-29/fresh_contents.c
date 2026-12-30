@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -25,6 +26,9 @@ int main(void)
     }
     memset(first, 0xAA, UNIT_BYTES);
     show_bytes("tenant one:", first, LATER_PART);
+
+    const uintptr_t first_address = (uintptr_t)first;
+
     free(first);
 
     unsigned char *const second = malloc(UNIT_BYTES);
@@ -33,7 +37,8 @@ int main(void)
     if (second == NULL || zeroed == NULL) {
         return 1;
     }
-    printf("same unit again? %s\n", second == first ? "yes" : "no");
+    printf("same unit again? %s\n",
+           (uintptr_t)second == first_address ? "yes" : "no");
     show_bytes("malloc, 0-7:", second, 0);
     show_bytes("malloc, 24-31:", second, LATER_PART);
     show_bytes("calloc, 24-31:", zeroed, LATER_PART);

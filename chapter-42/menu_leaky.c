@@ -122,7 +122,7 @@ cleanup:
     if (status == STATUS_OK) {
         *out_menu = menu;           /* hand the array over to the caller */
     } else {
-        /* forgot: free(menu.items); */
+        /* left out on purpose: free(menu.items); */
     }
     return status;
 }

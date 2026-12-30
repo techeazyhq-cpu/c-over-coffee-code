@@ -17,7 +17,9 @@ int main(void)
     const int marks[CLASS_SIZE] = {72, 85, 91, 64, 78};
     const int short_row[2] = {10, 20};
 
-    printf("row of %d, function sees a slip of %zu bytes\n", CLASS_SIZE, bytes_seen(marks));
-    printf("row of 2, function sees a slip of %zu bytes\n", bytes_seen(short_row));
+    printf("row of %d, function sees a slip of %zu bytes\n",
+           CLASS_SIZE, bytes_seen(marks));
+    printf("row of 2, function sees a slip of %zu bytes\n",
+           bytes_seen(short_row));
     return 0;
 }

@@ -149,7 +149,7 @@ static bool parse_options(const int argc, const char *const argv[],
 
 /* The callback gets the name of the file that is being read as its context,
    so every skipped line says which file it came from. */
-static void report_bad_line(const size_t line_number, const char *const text,
+static void report_skipped_line(const size_t line_number, const char *const text,
                             void *const context)
 {
     const char *const file_name = context;
@@ -169,19 +169,19 @@ static exit_code_t tally_all_files(const options_t *const options,
                                    sales_summary_t *const total)
 {
     total->good_lines = 0;
-    total->bad_lines = 0;
+    total->skipped_lines = 0;
     for (size_t i = 0; i < options->sales_count; i++) {
         sales_summary_t summary;
 
         if (sales_tally(options->sales_paths[i], menu, quantities, &summary,
-                        report_bad_line,
+                        report_skipped_line,
                         (void *)options->sales_paths[i]) != SALES_OK) {
             fprintf(stderr, "%s: cannot read the sales\n",
                     options->sales_paths[i]);
             return EXIT_SALES_PROBLEM;
         }
         total->good_lines += summary.good_lines;
-        total->bad_lines += summary.bad_lines;
+        total->skipped_lines += summary.skipped_lines;
     }
     return EXIT_OK;
 }
@@ -240,8 +240,8 @@ int main(const int argc, const char *const argv[])
             FILE *const summary_out =
                 options.format == &REPORT_TABLE ? stdout : stderr;
             fprintf(summary_out, "%zu sales lines counted, %zu skipped\n",
-                    summary.good_lines, summary.bad_lines);
-            if (summary.bad_lines > 0) {
+                    summary.good_lines, summary.skipped_lines);
+            if (summary.skipped_lines > 0) {
                 exit_code = EXIT_SOME_LINES_SKIPPED;
             }
         }

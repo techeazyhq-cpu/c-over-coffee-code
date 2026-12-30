@@ -27,7 +27,7 @@ int main(void)
         .roll_number = 102,
     };
 
-    /* Empty braces: every field becomes zero. */
+    /* A single 0: every field becomes zero. */
     struct student blank = {0};
 
     printf("asha.name        = %s\n", asha.name);

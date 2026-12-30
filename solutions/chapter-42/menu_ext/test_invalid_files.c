@@ -14,11 +14,11 @@ int main(void)
 {
     const expectation_t table[] = {
         { "good_menu.txt", STATUS_OK, 0 },
-        { "bad_comma.txt", STATUS_MISSING_COMMA, 2 },
-        { "bad_decimals.txt", STATUS_TOO_MANY_DECIMALS, 2 },
-        { "bad_long.txt", STATUS_LINE_TOO_LONG, 2 },
-        { "bad_name.txt", STATUS_NAME_TOO_LONG, 2 },
-        { "bad_price.txt", STATUS_BAD_CHARACTER, 2 },
+        { "invalid_comma.txt", STATUS_MISSING_COMMA, 2 },
+        { "invalid_decimals.txt", STATUS_TOO_MANY_DECIMALS, 2 },
+        { "invalid_long.txt", STATUS_LINE_TOO_LONG, 2 },
+        { "invalid_name.txt", STATUS_NAME_TOO_LONG, 2 },
+        { "invalid_price.txt", STATUS_INVALID_CHARACTER, 2 },
         { "neg.txt", STATUS_PRICE_NEGATIVE, 2 },
         { "dup.txt", STATUS_DUPLICATE_NAME, 3 },
         { "empty.txt", STATUS_EMPTY_MENU, 0 },
@@ -38,7 +38,7 @@ int main(void)
 
         printf("%-18s %-45s line %zu  %s\n", table[i].path, status_text(status),
                (status == STATUS_OK) ? 0 : error.line_number,
-               good ? "ok" : "WRONG");
+               good ? "ok" : "UNEXPECTED");
         if (!good) {
             failures++;
         }
@@ -46,6 +46,6 @@ int main(void)
             menu_free(&menu);
         }
     }
-    printf("%d wrong\n", failures);
+    printf("%d unexpected\n", failures);
     return failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }

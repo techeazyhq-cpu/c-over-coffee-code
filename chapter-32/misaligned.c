@@ -5,14 +5,14 @@
 
 #define BUFFER_SIZE 8
 
-/* WRONG: pretends that buffer + offset is a properly placed uint32_t. */
+/* AVOID: reads buffer + offset as a uint32_t. Fine only if aligned. */
 static uint32_t read_word_cast(const unsigned char buffer[],
                                const size_t offset)
 {
     return *(const uint32_t *)(buffer + offset);
 }
 
-/* RIGHT: copy four bytes into a real uint32_t. The compiler knows how. */
+/* PREFER: copy four bytes into a real uint32_t. Fine at any offset. */
 static uint32_t read_word_copy(const unsigned char buffer[],
                                const size_t offset)
 {

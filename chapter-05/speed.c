@@ -16,7 +16,9 @@ int main(void)
 {
     uint8_t  *small = malloc(COUNT * sizeof(uint8_t));
     uint64_t *big   = malloc(COUNT * sizeof(uint64_t));
-    if (!small || !big) return 1;
+    if (!small || !big) {
+        return 1;
+    }
 
     for (size_t i = 0; i < COUNT; i++) {
         small[i] = (uint8_t)(i % 100);

@@ -3,7 +3,9 @@
 
 #define CUP_SIZE 6
 
-static void show_bytes(const char *const label, const char *const cup, const size_t size)
+static void show_bytes(const char *const label,
+                       const char *const cup,
+                       const size_t size)
 {
     printf("%-22s", label);
     for (size_t i = 0; i < size; i++) {

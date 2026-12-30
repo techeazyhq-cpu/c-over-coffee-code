@@ -17,8 +17,8 @@ int main(void)
     printf("tm_mon  = %d\n", moment->tm_mon);
     printf("tm_mday = %d\n", moment->tm_mday);
 
-    /* The famous mistake: gluing "19" in front of a number of years. */
-    printf("Wrong:   %d/%d/19%d\n",
+    /* The famous slip: gluing "19" in front of a number of years. */
+    printf("Misread: %d/%d/19%d\n",
            moment->tm_mday, moment->tm_mon, moment->tm_year);
     printf("Correct: %d/%d/%d\n",
            moment->tm_mday, moment->tm_mon + 1, moment->tm_year + 1900);

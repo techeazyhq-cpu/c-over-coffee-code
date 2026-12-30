@@ -8,5 +8,3 @@ drink.o: drink.c drink.h
 
 clean:
 	rm -f main.o drink.o cafe
-
-.PHONY: clean

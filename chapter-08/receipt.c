@@ -2,7 +2,8 @@
 
 #define PAISE_PER_RUPEE 100
 
-static void print_line(const char item_name[], const int quantity, const int price_in_paise)
+static void print_line(const char item_name[], const int quantity,
+                       const int price_in_paise)
 {
     const int total_in_paise = quantity * price_in_paise;
     const int rupees = total_in_paise / PAISE_PER_RUPEE;

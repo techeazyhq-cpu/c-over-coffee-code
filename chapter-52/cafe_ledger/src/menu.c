@@ -154,7 +154,7 @@ const char *menu_status_text(const menu_status_t status)
     static const char *const texts[] = {
         [MENU_OK] = "ok",
         [MENU_ERR_OPEN] = "cannot open the menu file",
-        [MENU_ERR_FORMAT] = "bad line in the menu file",
+        [MENU_ERR_FORMAT] = "unusable line in the menu file",
         [MENU_ERR_EMPTY] = "the menu file has no items",
         [MENU_ERR_MEMORY] = "out of memory",
     };

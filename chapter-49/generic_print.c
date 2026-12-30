@@ -1,7 +1,10 @@
 #include <stdio.h>
 
 static void print_int(const int value)       { printf("int: %d\n", value); }
-static void print_double(const double value) { printf("double: %.2f\n", value); }
+static void print_double(const double value)
+{
+    printf("double: %.2f\n", value);
+}
 static void print_text(const char text[])    { printf("text: %s\n", text); }
 
 /* One name, three functions. This is how <tgmath.h> works too. */

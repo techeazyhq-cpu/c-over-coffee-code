@@ -25,7 +25,9 @@ static void print_names(const size_t count, const char *const names[const])
 
 int main(void)
 {
-    const char *drinks[DRINK_COUNT] = {"Mocha", "Latte", "Tea", "Americano", "Cappuccino"};
+    const char *drinks[DRINK_COUNT] = {
+        "Mocha", "Latte", "Tea", "Americano", "Cappuccino"
+    };
 
     printf("before:\n");
     print_names(DRINK_COUNT, drinks);
